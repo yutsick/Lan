@@ -1,0 +1,20 @@
+/**
+ * Scroll-reveal initial state. Elements are hidden only when JS runs
+ * (html.mw-js, set inline in <head>) and motion is allowed; GSAP
+ * (javascript/modules/animations.js) sets the offsets and animates them in.
+ *
+ * data-anim values:
+ *   fade-up     H1/H2 and blocks — fade from the bottom (comment #14)
+ *   fade        body text — opacity only
+ *   slide-up    image from the bottom (#10, #20)
+ *   slide-left  image from the left (#11, #15)
+ *   slide-right image from the right (#11, #18, #24)
+ * data-anim-stagger on a parent → children with data-anim appear one by one.
+ * data-anim-delay="0.4" → extra delay in seconds (e.g. button after text, #12).
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+	.mw-js [data-anim]:not(.is-in) {
+		opacity: 0;
+	}
+}

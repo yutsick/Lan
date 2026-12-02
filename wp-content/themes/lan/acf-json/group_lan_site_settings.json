@@ -1,0 +1,76 @@
+{
+	"key": "group_lan_site_settings",
+	"title": "Налаштування сайту",
+	"fields": [
+		{
+			"key": "field_lan_cta_label",
+			"label": "Кнопка в шапці: текст",
+			"name": "cta_label",
+			"aria-label": "",
+			"type": "text",
+			"default_value": "Зателефонувати"
+		},
+		{
+			"key": "field_lan_cta_phone",
+			"label": "Телефон",
+			"name": "cta_phone",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "У форматі +380XXXXXXXXX (для посилання tel:)"
+		},
+		{
+			"key": "field_lan_footer_copyright",
+			"label": "Футер: копірайт",
+			"name": "footer_copyright",
+			"aria-label": "",
+			"type": "text",
+			"default_value": "Copyright © 2026 | All Rights Reserved"
+		},
+		{
+			"key": "field_lan_preloader_enabled",
+			"label": "Прелоадер на головній (один раз для відвідувача)",
+			"name": "preloader_enabled",
+			"aria-label": "",
+			"type": "true_false",
+			"ui": 1,
+			"default_value": 1
+		},
+		{
+			"key": "field_lan_contact_email",
+			"label": "Email для заявок з форми",
+			"name": "contact_email",
+			"aria-label": "",
+			"type": "email",
+			"instructions": "Якщо порожньо — заявки йдуть на email адміністратора."
+		},
+		{
+			"key": "field_lan_contact_address",
+			"label": "Адреса (меню на мобільному)",
+			"name": "contact_address",
+			"aria-label": "",
+			"type": "textarea",
+			"rows": 2,
+			"new_lines": "",
+			"instructions": "Кожен рядок адреси з нового рядка."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "options_page",
+				"operator": "==",
+				"value": "lan-site-settings"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1796200000
+}

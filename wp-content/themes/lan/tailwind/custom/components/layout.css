@@ -1,0 +1,18 @@
+/* Desktop canvas is 1440 px; 1024–1439 px viewports scale the whole page (see src/js/scale.js). */
+@media (min-width: 1024px) {
+	body {
+		zoom: var(--lan-zoom, 1);
+	}
+}
+
+/* Cycle diagram on mobile shows a single step. */
+@media (max-width: 1023.98px) {
+	.lan-step:not(.is-active) {
+		display: none;
+	}
+}
+
+/* Mobile menu open: freeze page scroll. */
+body.mw-scroll-lock {
+	overflow: hidden;
+}

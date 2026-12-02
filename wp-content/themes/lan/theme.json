@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"color": {
+			"custom": false,
+			"customDuotone": false,
+			"customGradient": false,
+			"defaultDuotone": false,
+			"defaultGradients": false,
+			"defaultPalette": false,
+			"palette": [
+				{ "slug": "olive", "name": "Olive", "color": "#757134" },
+				{ "slug": "green", "name": "Green", "color": "#2E4625" },
+				{ "slug": "ink", "name": "Black", "color": "#180F09" },
+				{ "slug": "beige", "name": "Beige", "color": "#E7D8B8" },
+				{ "slug": "beige-light", "name": "Beige light", "color": "#EDE5D4" },
+				{ "slug": "yellow", "name": "Yellow", "color": "#E0AC3A" }
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"fluid": false,
+			"fontStyle": false,
+			"fontWeight": false,
+			"letterSpacing": false,
+			"lineHeight": false,
+			"textDecoration": false,
+			"textTransform": false,
+			"dropCap": false,
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{ "slug": "heading", "name": "Literata", "fontFamily": "Literata, serif" },
+				{ "slug": "ui", "name": "Manrope", "fontFamily": "Manrope, sans-serif" }
+			]
+		},
+		"spacing": {
+			"customSpacingSize": false,
+			"padding": false,
+			"margin": false,
+			"blockGap": false,
+			"units": []
+		},
+		"border": { "color": false, "radius": false, "style": false, "width": false },
+		"shadow": { "defaultPresets": false },
+		"dimensions": { "aspectRatio": false, "minHeight": false },
+		"layout": { "allowEditing": false, "allowCustomContentAndWideSize": false },
+		"position": { "sticky": false },
+		"background": { "backgroundImage": false, "backgroundSize": false },
+		"lightbox": { "enabled": false },
+		"useRootPaddingAwareAlignments": false
+	},
+	"styles": {
+		"color": { "background": "var(--wp--preset--color--beige-light)", "text": "var(--wp--preset--color--ink)" },
+		"typography": { "fontFamily": "var(--wp--preset--font-family--ui)" }
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	]
+}

@@ -1,0 +1,16 @@
+/* Design tokens — source: Figma variables (file IQNGfTryeqddiQs1Z4C5Lv). */
+@theme {
+	--color-olive: #757134;
+	--color-green: #2e4625;
+	--color-ink: #180f09;
+	--color-beige: #e7d8b8;
+	--color-beige-light: #ede5d4;
+	--color-yellow: #e0ac3a;
+
+	--font-heading: "Literata", serif;
+	--font-ui: "Manrope", sans-serif;
+	--font-body: "Manrope", sans-serif;
+	--font-form: "Inter", sans-serif;
+
+	--radius-input: 30px;
+}

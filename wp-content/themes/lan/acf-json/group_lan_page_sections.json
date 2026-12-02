@@ -1,0 +1,795 @@
+{
+	"key": "group_lan_page_sections",
+	"title": "Секції сторінки",
+	"fields": [
+		{
+			"key": "field_lan_page_sections",
+			"label": "Секції",
+			"name": "page_sections",
+			"aria-label": "",
+			"type": "flexible_content",
+			"instructions": "Додавайте, прибирайте та міняйте місцями готові секції.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"layouts": {
+				"layout_lan_hero_home": {
+					"key": "layout_lan_hero_home",
+					"name": "hero_home",
+					"label": "Головний екран (Hero)",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_hero_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "textarea",
+							"required": 1,
+							"rows": 2,
+							"new_lines": ""
+						},
+						{
+							"key": "field_lan_hero_text",
+							"label": "Текст",
+							"name": "text",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 4,
+							"new_lines": ""
+						},
+						{
+							"key": "field_lan_hero_button_label",
+							"label": "Текст кнопки",
+							"name": "button_label",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_hero_button_url",
+							"label": "Посилання кнопки",
+							"name": "button_url",
+							"aria-label": "",
+							"type": "text",
+							"instructions": "Напр. #advantages або /produktsiya/"
+						},
+						{
+							"key": "field_lan_hero_stats",
+							"label": "Картки-цифри",
+							"name": "stats",
+							"aria-label": "",
+							"type": "repeater",
+							"layout": "block",
+							"min": 0,
+							"max": 3,
+							"button_label": "Додати картку",
+							"sub_fields": [
+								{
+									"key": "field_lan_hero_stat_value",
+									"label": "Цифра / заголовок",
+									"name": "value",
+									"aria-label": "",
+									"type": "textarea",
+									"rows": 2,
+									"new_lines": "br"
+								},
+								{
+									"key": "field_lan_hero_stat_text",
+									"label": "Підпис",
+									"name": "text",
+									"aria-label": "",
+									"type": "textarea",
+									"rows": 3,
+									"new_lines": ""
+								}
+							]
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_cycle_diagram": {
+					"key": "layout_lan_cycle_diagram",
+					"name": "cycle_diagram",
+					"label": "Цикл (діаграма по колу)",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_cycle_diagram_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 2,
+							"new_lines": ""
+						},
+						{
+							"key": "field_lan_cycle_diagram_steps",
+							"label": "Кроки (за годинниковою стрілкою від верхнього)",
+							"name": "steps",
+							"aria-label": "",
+							"type": "repeater",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_lan_cycle_diagram_step_image",
+									"label": "Фото",
+									"name": "step_image",
+									"aria-label": "",
+									"type": "image",
+									"return_format": "id",
+									"preview_size": "medium",
+									"library": "all"
+								},
+								{
+									"key": "field_lan_cycle_diagram_step_title",
+									"label": "Заголовок",
+									"name": "step_title",
+									"aria-label": "",
+									"type": "text"
+								},
+								{
+									"key": "field_lan_cycle_diagram_step_text",
+									"label": "Текст",
+									"name": "step_text",
+									"aria-label": "",
+									"type": "textarea",
+									"rows": 4,
+									"new_lines": ""
+								}
+							],
+							"min": 5,
+							"max": 5,
+							"button_label": "Додати крок"
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_cards_grid": {
+					"key": "layout_lan_cards_grid",
+					"name": "cards_grid",
+					"label": "Картки (сітка)",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_cards_grid_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_cards_grid_subtitle",
+							"label": "Підзаголовок",
+							"name": "subtitle",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 2,
+							"new_lines": ""
+						},
+						{
+							"key": "field_lan_cards_grid_variant",
+							"label": "Вигляд карток",
+							"name": "variant",
+							"aria-label": "",
+							"type": "select",
+							"choices": {
+								"horizontal": "Горизонтальні (фото + текст)",
+								"vertical": "Вертикальні (іконка зверху)"
+							},
+							"default_value": "horizontal",
+							"return_format": "value"
+						},
+						{
+							"key": "field_lan_cards_grid_cards",
+							"label": "Картки",
+							"name": "cards",
+							"aria-label": "",
+							"type": "repeater",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_lan_cards_grid_card_image",
+									"label": "Фото (горизонтальні) / SVG-прикраса (вертикальні, не обов’язково)",
+									"name": "card_image",
+									"aria-label": "",
+									"type": "image",
+									"return_format": "id",
+									"preview_size": "medium",
+									"library": "all"
+								},
+								{
+									"key": "field_lan_cards_grid_card_title",
+									"label": "Заголовок",
+									"name": "card_title",
+									"aria-label": "",
+									"type": "text"
+								},
+								{
+									"key": "field_lan_cards_grid_card_text",
+									"label": "Текст",
+									"name": "card_text",
+									"aria-label": "",
+									"type": "textarea",
+									"rows": 3,
+									"new_lines": ""
+								}
+							],
+							"button_label": "Додати картку"
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_quote_person": {
+					"key": "layout_lan_quote_person",
+					"name": "quote_person",
+					"label": "Цитата з фото",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_quote_person_variant",
+							"label": "Вигляд",
+							"name": "variant",
+							"aria-label": "",
+							"type": "select",
+							"choices": {
+								"dark": "Темна (зелений фон, кнопка)",
+								"light": "Світла (без кнопки)"
+							},
+							"default_value": "dark",
+							"return_format": "value"
+						},
+						{
+							"key": "field_lan_quote_person_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_quote_person_text",
+							"label": "Текст (абзаци розділяйте порожнім рядком)",
+							"name": "text",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 8,
+							"new_lines": ""
+						},
+						{
+							"key": "field_lan_quote_person_name",
+							"label": "Ім’я",
+							"name": "name",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_quote_person_role",
+							"label": "Посада",
+							"name": "role",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_quote_person_button_label",
+							"label": "Текст кнопки",
+							"name": "button_label",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_quote_person_button_url",
+							"label": "Посилання кнопки",
+							"name": "button_url",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_quote_person_photo",
+							"label": "Фото",
+							"name": "photo",
+							"aria-label": "",
+							"type": "image",
+							"return_format": "id",
+							"preview_size": "medium",
+							"library": "all"
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_contact_form": {
+					"key": "layout_lan_contact_form",
+					"name": "contact_form",
+					"label": "Контактна форма",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_contact_form_variant",
+							"label": "Розкладка",
+							"name": "variant",
+							"aria-label": "",
+							"type": "select",
+							"choices": {
+								"home": "Головна (низька)",
+								"tall": "Висока (довгий текст зліва)",
+								"contacts": "Сторінка «Контакти»"
+							},
+							"default_value": "home",
+							"return_format": "value"
+						},
+						{
+							"key": "field_lan_contact_form_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_contact_form_text",
+							"label": "Текст (абзаци розділяйте порожнім рядком)",
+							"name": "text",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 5,
+							"new_lines": ""
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_dark_band": {
+					"key": "layout_lan_dark_band",
+					"name": "dark_band",
+					"label": "Темна смуга",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_dark_band_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_dark_band_bg_color",
+							"label": "Колір смуги",
+							"name": "bg_color",
+							"aria-label": "",
+							"type": "select",
+							"choices": {
+								"ink": "Чорний",
+								"green": "Зелений"
+							},
+							"default_value": "ink",
+							"return_format": "value"
+						},
+						{
+							"key": "field_lan_dark_band_space_top",
+							"label": "Відступ зверху",
+							"name": "space_top",
+							"aria-label": "",
+							"type": "select",
+							"choices": {
+								"120": "120 px",
+								"0": "Без відступу"
+							},
+							"default_value": "120",
+							"return_format": "value"
+						},
+						{
+							"key": "field_lan_dark_band_title_color",
+							"label": "Колір заголовка",
+							"name": "title_color",
+							"aria-label": "",
+							"type": "select",
+							"choices": {
+								"yellow": "Жовтий",
+								"light": "Світлий"
+							},
+							"default_value": "yellow",
+							"return_format": "value"
+						},
+						{
+							"key": "field_lan_dark_band_lead",
+							"label": "Жовті рядки під заголовком (кожен з нового рядка)",
+							"name": "lead",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 3,
+							"new_lines": ""
+						},
+						{
+							"key": "field_lan_dark_band_text",
+							"label": "Текст (абзаци розділяйте порожнім рядком)",
+							"name": "text",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 6,
+							"new_lines": ""
+						},
+						{
+							"key": "field_lan_dark_band_button_label",
+							"label": "Текст кнопки",
+							"name": "button_label",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_dark_band_button_url",
+							"label": "Посилання кнопки",
+							"name": "button_url",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_dark_band_bg",
+							"label": "Фонове фото",
+							"name": "bg",
+							"aria-label": "",
+							"type": "image",
+							"return_format": "id",
+							"preview_size": "medium",
+							"library": "all"
+						},
+						{
+							"key": "field_lan_dark_band_bg_opacity",
+							"label": "Прозорість фото",
+							"name": "bg_opacity",
+							"aria-label": "",
+							"type": "select",
+							"choices": {
+								"20": "20 %",
+								"25": "25 %",
+								"30": "30 %"
+							},
+							"default_value": "20",
+							"return_format": "value"
+						},
+						{
+							"key": "field_lan_dark_band_height",
+							"label": "Висота смуги",
+							"name": "height",
+							"aria-label": "",
+							"type": "select",
+							"choices": {
+								"408": "Низька (408 px)",
+								"462": "Середня (462 px)",
+								"518": "Висока (518 px)"
+							},
+							"default_value": "408",
+							"return_format": "value"
+						},
+						{
+							"key": "field_lan_dark_band_right",
+							"label": "Права колонка",
+							"name": "right",
+							"aria-label": "",
+							"type": "select",
+							"choices": {
+								"none": "Порожньо",
+								"news": "Остання новина",
+								"text": "Текст",
+								"image": "Фото"
+							},
+							"default_value": "none",
+							"return_format": "value"
+						},
+						{
+							"key": "field_lan_dark_band_right_text",
+							"label": "Права колонка: текст (абзаци розділяйте порожнім рядком)",
+							"name": "right_text",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 6,
+							"new_lines": ""
+						},
+						{
+							"key": "field_lan_dark_band_right_image",
+							"label": "Права колонка: фото",
+							"name": "right_image",
+							"aria-label": "",
+							"type": "image",
+							"return_format": "id",
+							"preview_size": "medium",
+							"library": "all"
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_intro_split": {
+					"key": "layout_lan_intro_split",
+					"name": "intro_split",
+					"label": "Вступ (заголовок + текст)",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_intro_split_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 3,
+							"new_lines": ""
+						},
+						{
+							"key": "field_lan_intro_split_text",
+							"label": "Текст (абзаци розділяйте порожнім рядком)",
+							"name": "text",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 10,
+							"new_lines": ""
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_timeline": {
+					"key": "layout_lan_timeline",
+					"name": "timeline",
+					"label": "Історія (таймлайн)",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_timeline_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_timeline_entries",
+							"label": "Події (зверху вниз; ліво/право чергуються)",
+							"name": "entries",
+							"aria-label": "",
+							"type": "repeater",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_lan_timeline_entry_title",
+									"label": "Рік — заголовок",
+									"name": "entry_title",
+									"aria-label": "",
+									"type": "text"
+								},
+								{
+									"key": "field_lan_timeline_entry_text",
+									"label": "Текст",
+									"name": "entry_text",
+									"aria-label": "",
+									"type": "textarea",
+									"rows": 4,
+									"new_lines": ""
+								}
+							],
+							"min": 6,
+							"max": 6,
+							"button_label": "Додати подію"
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_principles_list": {
+					"key": "layout_lan_principles_list",
+					"name": "principles_list",
+					"label": "Принципи (список)",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_principles_list_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "text"
+						},
+						{
+							"key": "field_lan_principles_list_items",
+							"label": "Принципи",
+							"name": "items",
+							"aria-label": "",
+							"type": "repeater",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_lan_principles_list_item_title",
+									"label": "Заголовок",
+									"name": "item_title",
+									"aria-label": "",
+									"type": "text"
+								},
+								{
+									"key": "field_lan_principles_list_item_text",
+									"label": "Текст (абзаци розділяйте порожнім рядком)",
+									"name": "item_text",
+									"aria-label": "",
+									"type": "textarea",
+									"rows": 4,
+									"new_lines": ""
+								}
+							],
+							"button_label": "Додати принцип"
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_text_media": {
+					"key": "layout_lan_text_media",
+					"name": "text_media",
+					"label": "Текст + ілюстрація",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_text_media_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 2,
+							"new_lines": ""
+						},
+						{
+							"key": "field_lan_text_media_text",
+							"label": "Текст (абзаци розділяйте порожнім рядком)",
+							"name": "text",
+							"aria-label": "",
+							"type": "textarea",
+							"rows": 8,
+							"new_lines": ""
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_media_columns": {
+					"key": "layout_lan_media_columns",
+					"name": "media_columns",
+					"label": "Дві колонки з фото",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_media_columns_columns",
+							"label": "Колонки",
+							"name": "columns",
+							"aria-label": "",
+							"type": "repeater",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_lan_media_columns_col_image",
+									"label": "Фото",
+									"name": "col_image",
+									"aria-label": "",
+									"type": "image",
+									"return_format": "id",
+									"preview_size": "medium",
+									"library": "all"
+								},
+								{
+									"key": "field_lan_media_columns_col_label",
+									"label": "Напис на фото",
+									"name": "col_label",
+									"aria-label": "",
+									"type": "text"
+								},
+								{
+									"key": "field_lan_media_columns_col_title",
+									"label": "Заголовок",
+									"name": "col_title",
+									"aria-label": "",
+									"type": "text"
+								},
+								{
+									"key": "field_lan_media_columns_col_text",
+									"label": "Текст (абзаци — порожній рядок; списки — рядки з «- »)",
+									"name": "col_text",
+									"aria-label": "",
+									"type": "textarea",
+									"rows": 12,
+									"new_lines": ""
+								}
+							],
+							"min": 2,
+							"max": 2,
+							"button_label": "Додати колонку"
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_news_list": {
+					"key": "layout_lan_news_list",
+					"name": "news_list",
+					"label": "Список новин",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_news_list_title",
+							"label": "Заголовок",
+							"name": "title",
+							"aria-label": "",
+							"type": "text"
+						}
+					],
+					"min": "",
+					"max": ""
+				},
+				"layout_lan_team_grid": {
+					"key": "layout_lan_team_grid",
+					"name": "team_grid",
+					"label": "Команда (картки)",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_lan_team_grid_members",
+							"label": "Люди (по 4 у рядку, останній рядок по центру)",
+							"name": "members",
+							"aria-label": "",
+							"type": "repeater",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_lan_team_grid_member_avatar",
+									"label": "Аватар (SVG, висота 120 px)",
+									"name": "member_avatar",
+									"aria-label": "",
+									"type": "image",
+									"return_format": "id",
+									"preview_size": "medium",
+									"library": "all"
+								},
+								{
+									"key": "field_lan_team_grid_member_name",
+									"label": "Ім’я",
+									"name": "member_name",
+									"aria-label": "",
+									"type": "text"
+								},
+								{
+									"key": "field_lan_team_grid_member_role",
+									"label": "Посада",
+									"name": "member_role",
+									"aria-label": "",
+									"type": "text"
+								}
+							],
+							"button_label": "Додати людину"
+						}
+					],
+					"min": "",
+					"max": ""
+				}
+			},
+			"min": "",
+			"max": "",
+			"button_label": "Додати секцію"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "page"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1796212538
+}

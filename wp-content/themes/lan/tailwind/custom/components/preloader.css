@@ -1,0 +1,29 @@
+/*
+ * Preloader: the hero art ([data-lan-hero-art]) is drawn full-screen over a backdrop, then flies to its
+ * place in the hero. States are set by the inline <head> script (html.lan-pl-run / .lan-pl-skip).
+ */
+.lan-pl {
+	display: none;
+}
+
+.lan-pl-run .lan-pl {
+	display: block;
+	position: fixed;
+	inset: 0;
+	z-index: 9998;
+	background: var(--color-beige-light);
+}
+
+html.lan-pl-run body {
+	overflow: hidden;
+}
+
+.lan-pl-run .lan-hero__art {
+	z-index: 9999;
+	visibility: hidden;
+	transform-origin: 0 0;
+}
+
+.lan-pl-run.lan-pl-ready .lan-hero__art {
+	visibility: visible;
+}

@@ -1,0 +1,13 @@
+# Track only custom code
+/*
+!.gitignore
+!wp-content/
+wp-content/*
+!wp-content/themes/
+wp-content/themes/*
+!wp-content/themes/lan/
+!wp-content/mu-plugins/
+wp-content/mu-plugins/*
+!wp-content/mu-plugins/lan-core/
+node_modules/
+!wp-content/mu-plugins/lan-core.php
