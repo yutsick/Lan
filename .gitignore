@@ -11,3 +11,9 @@ wp-content/mu-plugins/*
 !wp-content/mu-plugins/lan-core/
 node_modules/
 !wp-content/mu-plugins/lan-core.php
+
+# CI/CD
+!.github/
+.github/*
+!.github/deploy.py
+!.github/workflows/

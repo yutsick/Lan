@@ -1,0 +1,50 @@
+name: Deploy
+
+# Deploys only on a push to main made by the repository owner. No pull_request triggers,
+# so forks/PRs can never reach the secrets.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.actor == 'yutsick' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: wp-content/themes/lan/package-lock.json
+
+      - name: Build theme assets
+        working-directory: wp-content/themes/lan
+        run: |
+          npm ci
+          npm run production
+
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: '3.12'
+
+      - name: Deploy over SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASS: ${{ secrets.SFTP_PASS }}
+          SFTP_HOSTKEY: ${{ secrets.SFTP_HOSTKEY }}
+        run: |
+          pip install --quiet paramiko==3.5.0
+          python .github/deploy.py
