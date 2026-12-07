@@ -60,7 +60,7 @@ $lan_tag   = $lan_layout['tag'];
 			</label>
 			<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] size-0 opacity-0">
 		</div>
-		<button type="submit" class="flex h-12 w-full items-center justify-center gap-2 rounded-[47.273px] border-2 border-green px-14 text-center font-ui text-[16px] leading-4 font-bold whitespace-nowrap text-green uppercase lg:h-auto lg:w-[398px] lg:py-[14px] lg:text-[20px] lg:leading-[20px]">Надіслати</button>
+		<button type="submit" class="flex h-12 w-full items-center justify-center gap-2 lan-btn lan-btn--green rounded-[47.273px] border-2 border-green px-14 text-center font-ui text-[16px] leading-4 font-bold whitespace-nowrap text-green uppercase lg:h-auto lg:w-[398px] lg:py-[14px] lg:text-[20px] lg:leading-[20px]">Надіслати</button>
 		<p data-lan-form-status role="status" aria-live="polite" class="w-full text-center font-form text-[14px] leading-[19.6px] text-green empty:hidden"></p>
 	</form>
 	<?php // Mobile landscape (Figma 99:7752: 1320×190 at x 0, 20 px under the form, clipped by the viewport). ?>

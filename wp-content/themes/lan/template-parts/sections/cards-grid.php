@@ -23,7 +23,7 @@ $lan_ornaments = array(
 	4 => 'top:calc(2.75% - 0.94px);right:calc(6.46% - 0.87px);bottom:calc(68.28% + 0.37px);left:calc(58.21% + 0.16px)',
 );
 ?>
-<section class="lan-cards mx-auto mt-[120px] <?php echo $lan_vertical ? '' : 'lg:mt-[80px]'; ?> max-w-[1440px] px-5 lg:px-[120px]">
+<section class="lan-cards mx-auto mt-[120px] <?php echo $lan_vertical ? '' : 'overflow-x-clip lg:mt-[80px]'; ?> max-w-[1440px] px-5 lg:px-[120px]">
 	<div class="mx-auto flex flex-col items-center gap-6 text-center <?php echo $lan_vertical ? '' : 'lg:w-[988px]'; ?>">
 		<h2 data-anim="fade-up" class="font-heading text-[32px] leading-[48px] font-bold text-green lg:text-[40px] lg:leading-[54px] lg:whitespace-nowrap"><?php echo esc_html( $lan_title ); ?></h2>
 		<?php if ( $lan_subtitle ) : ?>
@@ -46,8 +46,8 @@ $lan_ornaments = array(
 		</div>
 	<?php else : ?>
 		<div data-anim-stagger class="mt-10 grid grid-cols-1 gap-[22px] lg:grid-cols-2 lg:gap-4">
-			<?php foreach ( $lan_cards as $lan_card ) : ?>
-				<div data-anim="fade-up" class="flex h-[377px] flex-col items-center justify-center gap-4 overflow-clip rounded-[24px] border border-yellow bg-beige pb-8 lg:h-[276px] lg:flex-row lg:pr-8 lg:pb-0">
+			<?php foreach ( $lan_cards as $lan_i => $lan_card ) : ?>
+				<div data-anim="<?php echo $lan_i % 2 ? 'slide-right' : 'slide-left'; ?>" class="flex h-[377px] flex-col items-center justify-center gap-4 overflow-clip rounded-[24px] border border-yellow bg-beige pb-8 lg:h-[276px] lg:flex-row lg:pr-8 lg:pb-0">
 					<div class="relative min-h-px w-full flex-1 lg:h-full lg:min-w-px lg:flex-1">
 						<?php echo lan_img( $lan_card['card_image'], 'absolute inset-0 size-full max-w-none object-cover' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					</div>

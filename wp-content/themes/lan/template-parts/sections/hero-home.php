@@ -26,7 +26,7 @@ $lan_stats  = lan_get_sub_field( 'stats' );
 				<p data-anim="fade" class="mt-6 text-[16px] leading-6 text-ink lg:w-[642px] lg:text-[18px] lg:leading-[28px]"><?php echo esc_html( $lan_text ); ?></p>
 			<?php endif; ?>
 			<?php if ( $lan_btn ) : ?>
-				<a data-anim="fade" href="<?php echo esc_url( $lan_btn_to ?: '#' ); ?>" class="mt-10 flex w-full items-center justify-center gap-2 rounded-[47.273px] border-2 border-green px-14 py-[18px] text-center font-ui text-[16px] leading-4 font-bold whitespace-nowrap text-green uppercase lg:inline-flex lg:w-auto lg:py-[26px] lg:text-[20px] lg:leading-[20px]"><?php echo esc_html( $lan_btn ); ?></a>
+				<a data-anim="fade" href="<?php echo esc_url( $lan_btn_to ?: '#' ); ?>" class="mt-10 flex w-full items-center justify-center gap-2 lan-btn lan-btn--green rounded-[47.273px] border-2 border-green px-14 py-[18px] text-center font-ui text-[16px] leading-4 font-bold whitespace-nowrap text-green uppercase lg:inline-flex lg:w-auto lg:py-[26px] lg:text-[20px] lg:leading-[20px]"><?php echo esc_html( $lan_btn ); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>

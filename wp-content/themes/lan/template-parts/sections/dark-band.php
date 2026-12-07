@@ -59,7 +59,7 @@ $lan_bg_opacity  = array( '20' => 'opacity-20', '25' => 'opacity-25', '30' => 'o
 				</div>
 			<?php endif; ?>
 			<?php if ( $lan_btn ) : ?>
-				<a data-anim="fade" href="<?php echo esc_url( $lan_btn_to ?: '#' ); ?>" class="relative order-4 mt-10 flex w-full items-center justify-center gap-2 rounded-[47.273px] border-2 border-beige px-14 py-[14px] text-center font-ui text-[16px] leading-4 font-bold whitespace-nowrap text-beige uppercase lg:mt-[28px] lg:inline-flex lg:w-auto lg:py-[26px] lg:text-[20px] lg:leading-[20px]"><?php echo esc_html( $lan_btn ); ?></a>
+				<a data-anim="fade" href="<?php echo esc_url( $lan_btn_to ?: '#' ); ?>" class="relative order-4 mt-10 flex w-full items-center justify-center gap-2 lan-btn lan-btn--beige rounded-[47.273px] border-2 border-beige px-14 py-[14px] text-center font-ui text-[16px] leading-4 font-bold whitespace-nowrap text-beige uppercase lg:mt-[28px] lg:inline-flex lg:w-auto lg:py-[26px] lg:text-[20px] lg:leading-[20px]"><?php echo esc_html( $lan_btn ); ?></a>
 			<?php endif; ?>
 		</div>
 		<?php if ( 'news' === $lan_right && $lan_news ) : ?>

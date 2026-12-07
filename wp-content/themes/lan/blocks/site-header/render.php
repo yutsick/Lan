@@ -22,7 +22,7 @@ $lan_logo    = '<img src="' . esc_url( get_theme_file_uri( 'assets/img/logo.png'
 				<a href="<?php echo esc_url( $lan_item['url'] ); ?>" class="<?php echo $lan_item['current'] ? 'font-bold' : 'font-normal'; ?>"<?php echo $lan_item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $lan_item['label'] ); ?></a>
 			<?php endforeach; ?>
 		</nav>
-		<a href="<?php echo $lan_phone ? esc_url( 'tel:' . $lan_phone ) : '#contacts'; ?>" class="flex shrink-0 items-center justify-end gap-2 rounded-[30px] bg-green px-6 py-4 text-center font-ui text-[16px] leading-[18px] font-bold whitespace-nowrap text-white uppercase"><?php echo esc_html( $lan_label ); ?></a>
+		<a href="<?php echo $lan_phone ? esc_url( 'tel:' . $lan_phone ) : '#contacts'; ?>" class="flex shrink-0 items-center justify-end gap-2 lan-btn lan-btn--solid rounded-[30px] bg-green px-6 py-4 text-center font-ui text-[16px] leading-[18px] font-bold whitespace-nowrap text-white uppercase"><?php echo esc_html( $lan_label ); ?></a>
 	</div>
 	<button type="button" class="flex shrink-0 items-center justify-end rounded-[30px] bg-green p-4 lg:hidden" data-lan-menu-open aria-controls="lan-menu" aria-expanded="false" aria-label="<?php esc_attr_e( 'Відкрити меню', 'lan' ); ?>">
 		<img src="<?php echo lan_asset( 'img/mobile/burger.svg' ); ?>" alt="" class="block size-5">

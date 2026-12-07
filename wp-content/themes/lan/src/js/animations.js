@@ -167,11 +167,73 @@ const initTechPanels = () => {
 	});
 };
 
+/**
+ * Cycle diagram (desktop ≥ 1024 px): circles pop in one by one clockwise (scale + slight turn, back-ease),
+ * each label rises right after its circle, the arrow ring is revealed by a clockwise conic mask in sync,
+ * decor pops in last. Mobile keeps the generic fade (one step at a time).
+ */
+const initCycleReveal = () => {
+	const desktop = window.matchMedia('(min-width: 1024px)').matches;
+	document.querySelectorAll('[data-lan-cycle]').forEach((root) => {
+		const items = [...root.querySelectorAll('[data-cycle]')];
+		if (!items.length) return;
+		if (reduced()) {
+			items.forEach((el) => el.classList.add('is-in'));
+			return;
+		}
+		if (!desktop) return;
+
+		items.forEach((el) => el.removeAttribute('data-anim')); // opt out of the generic fade
+
+		const circles = [...root.querySelectorAll('[data-cycle="circle"]')];
+		const labels = [...root.querySelectorAll('[data-cycle="label"]')];
+		const decor = [...root.querySelectorAll('[data-cycle="decor"]')];
+		const arrows = root.querySelector('[data-cycle="arrows"]');
+		const STEP = 0.75;
+		const tl = gsap.timeline({ paused: true });
+
+		circles.forEach((circle, i) => {
+			const t = i * STEP;
+			tl.fromTo(
+				circle,
+				{ opacity: 0, scale: 0.3, rotation: -30 },
+				{ opacity: 1, scale: 1, rotation: 0, duration: 1, ease: 'back.out(1.7)', clearProps: 'transform' },
+				t
+			);
+			if (labels[i]) {
+				tl.fromTo(labels[i], { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform' }, t + 0.4);
+			}
+		});
+
+		const total = circles.length * STEP;
+		if (arrows) {
+			const state = { a: 0 };
+			const paint = () => {
+				const m = `conic-gradient(from 0deg at 50% 50%, #000 ${state.a}deg, transparent ${state.a + 0.5}deg)`;
+				arrows.style.webkitMaskImage = m;
+				arrows.style.maskImage = m;
+			};
+			paint();
+			tl.to(state, { a: 360, duration: total, ease: 'none', onUpdate: paint, onComplete: () => {
+				arrows.style.webkitMaskImage = arrows.style.maskImage = 'none';
+			} }, 0.3);
+		}
+		if (decor.length) {
+			tl.fromTo(decor, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(2)', stagger: 0.12, clearProps: 'transform' }, total - 0.2);
+		}
+
+		// Inline styles from the timeline now hold the hidden state; unlock the CSS guard.
+		items.forEach((el) => el.classList.add('is-in'));
+		ScrollTrigger.create({ trigger: root, start: 'top 55%', once: true, onEnter: () => tl.play() });
+	});
+};
+
 export const initAnimations = (lenis) => {
 	if (lenis) {
 		lenis.on('scroll', ScrollTrigger.update);
 	}
 	initMarquee();
+	initCycleReveal();
 	initReveals();
 	initParallax();
 	initTechPanels();

@@ -23,5 +23,6 @@ $lan_copyright = lan_option( 'footer_copyright' ) ?: 'Copyright © 2026 | All Ri
 		<img src="<?php echo lan_asset( 'img/mobile/footer-divider-m.svg' ); ?>" alt="" class="mt-20 block h-px w-full max-w-none lg:hidden">
 		<img src="<?php echo lan_asset( 'img/footer-divider.svg' ); ?>" alt="" class="hidden h-px max-w-none lg:absolute lg:top-[143px] lg:left-[110px] lg:block lg:w-[1220px]">
 		<p class="mt-[31px] text-center text-[18px] leading-[18px] whitespace-nowrap text-olive lg:absolute lg:top-[175px] lg:left-[720px] lg:mt-0 lg:-translate-x-1/2"><?php echo esc_html( $lan_copyright ); ?></p>
+		<p class="mt-4 text-center text-[16px] leading-4 whitespace-nowrap text-olive lg:absolute lg:top-[201px] lg:left-[720px] lg:mt-0 lg:-translate-x-1/2">Developed by <a href="https://fajta.com.ua/" target="_blank" rel="noopener" class="underline decoration-transparent underline-offset-4 transition-colors duration-300 hover:decoration-current">Fajta</a></p>
 	</div>
 </div>

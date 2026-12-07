@@ -16,3 +16,13 @@
 body.mw-scroll-lock {
 	overflow: hidden;
 }
+
+/* Cycle diagram: circle photo zooms slowly on hover. */
+@media (hover: hover) and (min-width: 1024px) {
+	.lan-step [data-cycle="circle"] img {
+		transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	.lan-step [data-cycle="circle"]:hover img {
+		transform: scale(1.1);
+	}
+}

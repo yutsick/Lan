@@ -65,7 +65,7 @@ $lan_body_c  = $lan_dark ? 'text-white' : 'text-ink';
 				<p class="<?php echo esc_attr( $lan_body_c ); ?>"><?php echo esc_html( $lan_role ); ?></p>
 			</div>
 			<?php if ( $lan_dark && $lan_btn ) : ?>
-				<a data-anim="fade" href="<?php echo esc_url( $lan_btn_to ?: '#' ); ?>" class="inline-flex items-center gap-2 rounded-[47.273px] border-2 border-beige px-14 py-[26px] text-center font-ui text-[16px] leading-4 font-bold whitespace-nowrap text-beige uppercase lg:py-[26px] lg:text-[20px] lg:leading-[20px]"><?php echo esc_html( $lan_btn ); ?></a>
+				<a data-anim="fade" href="<?php echo esc_url( $lan_btn_to ?: '#' ); ?>" class="inline-flex items-center gap-2 lan-btn lan-btn--beige rounded-[47.273px] border-2 border-beige px-14 py-[26px] text-center font-ui text-[16px] leading-4 font-bold whitespace-nowrap text-beige uppercase lg:py-[26px] lg:text-[20px] lg:leading-[20px]"><?php echo esc_html( $lan_btn ); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>

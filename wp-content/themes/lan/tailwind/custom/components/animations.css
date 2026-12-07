@@ -18,3 +18,10 @@
 		opacity: 0;
 	}
 }
+
+/* Cycle diagram (desktop): items are revealed by the GSAP timeline in animations.js (initCycleReveal). */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+	.mw-js [data-cycle]:not(.is-in) {
+		opacity: 0;
+	}
+}

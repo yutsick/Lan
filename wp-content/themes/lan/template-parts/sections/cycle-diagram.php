@@ -33,7 +33,7 @@ $lan_decor = array(
 <section class="lan-cycle relative mx-auto mt-20 max-w-full overflow-x-clip px-5 lg:mt-[120px] lg:h-[1233px] lg:w-[1440px] lg:overflow-visible lg:px-0" data-lan-cycle>
 	<h2 data-anim="fade-up" class="mx-auto text-center font-heading text-[32px] leading-[48px] font-bold text-green lg:absolute lg:top-0 lg:left-[436px] lg:w-[569px] lg:text-[40px] lg:leading-[54px]"><?php echo esc_html( $lan_title ); ?></h2>
 
-	<div class="pointer-events-none absolute top-[234px] left-[287px] hidden h-[864px] w-[843px] lg:block" aria-hidden="true">
+	<div data-cycle="arrows" class="pointer-events-none absolute top-[234px] left-[287px] hidden h-[864px] w-[843px] lg:block" aria-hidden="true">
 		<img src="<?php echo lan_asset( 'img/home/cycle-arrows.svg' ); ?>" alt="" class="absolute top-[-0.4%] left-0 block h-[100.4%] w-full max-w-none">
 	</div>
 
@@ -42,10 +42,10 @@ $lan_decor = array(
 			<?php $lan_step = $lan_steps[ $lan_i ] ?? null; ?>
 			<?php if ( ! $lan_step ) : continue; endif; ?>
 			<div class="lan-step<?php echo 0 === $lan_i ? ' is-active' : ''; ?> relative left-[6.5px] flex flex-col items-center lg:contents">
-				<div data-anim="fade" class="size-[240px] shrink-0 overflow-clip rounded-[500px] lg:absolute lg:top-[var(--y)] lg:left-[var(--x)]" style="--x:<?php echo (int) $lan_slot[0]; ?>px;--y:<?php echo (int) $lan_slot[1]; ?>px">
+				<div data-anim="fade" data-cycle="circle" class="size-[240px] shrink-0 overflow-clip rounded-[500px] lg:absolute lg:top-[var(--y)] lg:left-[var(--x)]" style="--x:<?php echo (int) $lan_slot[0]; ?>px;--y:<?php echo (int) $lan_slot[1]; ?>px">
 					<?php echo lan_img( $lan_step['step_image'], 'size-full max-w-none rounded-[500px] object-cover' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				</div>
-				<div data-anim="fade" class="mt-6 flex w-[288px] flex-col items-start gap-4 text-center leading-6 text-ink lg:absolute lg:top-[var(--ly)] lg:left-[var(--lx)] lg:mt-0 lg:leading-[normal]" style="--lx:<?php echo (int) $lan_slot[2]; ?>px;--ly:<?php echo (int) $lan_slot[3]; ?>px">
+				<div data-anim="fade" data-cycle="label" class="mt-6 flex w-[288px] flex-col items-start gap-4 text-center leading-6 text-ink lg:absolute lg:top-[var(--ly)] lg:left-[var(--lx)] lg:mt-0 lg:leading-[normal]" style="--lx:<?php echo (int) $lan_slot[2]; ?>px;--ly:<?php echo (int) $lan_slot[3]; ?>px">
 					<p class="w-full font-ui text-[18px] leading-6 font-bold lg:text-[20px] lg:leading-[26px]"><?php echo esc_html( $lan_step['step_title'] ); ?></p>
 					<p class="w-full text-[16px] leading-6 lg:text-[18px] lg:leading-[28px]"><?php echo esc_html( $lan_step['step_text'] ); ?></p>
 				</div>
@@ -62,6 +62,6 @@ $lan_decor = array(
 	</div>
 
 	<?php foreach ( $lan_decor as $lan_d ) : ?>
-		<img src="<?php echo lan_asset( 'img/home/' . $lan_d[0] ); ?>" alt="" aria-hidden="true" class="pointer-events-none absolute hidden max-w-none lg:block" style="left:<?php echo (int) $lan_d[1]; ?>px;top:<?php echo (int) $lan_d[2]; ?>px;width:<?php echo (int) $lan_d[3]; ?>px;height:<?php echo (int) $lan_d[4]; ?>px">
+		<img src="<?php echo lan_asset( 'img/home/' . $lan_d[0] ); ?>" alt="" aria-hidden="true" data-cycle="decor" class="pointer-events-none absolute hidden max-w-none lg:block" style="left:<?php echo (int) $lan_d[1]; ?>px;top:<?php echo (int) $lan_d[2]; ?>px;width:<?php echo (int) $lan_d[3]; ?>px;height:<?php echo (int) $lan_d[4]; ?>px">
 	<?php endforeach; ?>
 </section>
