@@ -8,7 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * @param string $area 'header' | 'footer' (footer has no "Команда" in the design).
+ * The "Команда" page still exists (/komanda/) but is not linked from the menus.
+ * @param string $area 'header' | 'footer'.
  * @return array<int, array{label:string,url:string,current:bool}>
  */
 function lan_nav_items( $area = 'header' ) {
@@ -16,14 +17,8 @@ function lan_nav_items( $area = 'header' ) {
 		array( 'Про нас', '/pro-nas/', is_page( 'pro-nas' ) ),
 		array( 'Продукція та переваги', '/produktsiya/', is_page( 'produktsiya' ) ),
 		array( 'Новини', '/novyny/', is_page( 'novyny' ) || is_home() || is_singular( 'post' ) ),
-		array( 'Команда', '/komanda/', is_page( 'komanda' ) ),
 		array( 'Контакти', '/kontakty/', is_page( 'kontakty' ) ),
 	);
-
-	if ( 'footer' === $area ) {
-		unset( $items[3] );
-		$items = array_values( $items );
-	}
 
 	return array_map(
 		static function ( $item ) {

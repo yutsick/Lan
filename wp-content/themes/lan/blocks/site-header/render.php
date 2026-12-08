@@ -42,7 +42,10 @@ $lan_logo    = '<img src="' . esc_url( get_theme_file_uri( 'assets/img/logo.png'
 				<a class="-my-[9px] py-[9px]" href="<?php echo esc_url( $lan_item['url'] ); ?>"<?php echo $lan_item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $lan_item['label'] ); ?></a>
 			<?php endforeach; ?>
 		</nav>
-		<div class="absolute top-[578px] left-20 w-[308px] max-w-[calc(100%-100px)] text-[16px] text-ink">
+		<?php if ( $lan_phone ) : ?>
+			<a href="<?php echo esc_url( 'tel:' . $lan_phone ); ?>" class="lan-btn lan-btn--solid absolute top-[464px] left-20 flex items-center justify-center gap-2 rounded-[30px] bg-green px-6 py-4 text-center font-ui text-[16px] leading-[18px] font-bold whitespace-nowrap text-white uppercase">Зателефонувати</a>
+		<?php endif; ?>
+		<div class="absolute top-[554px] left-20 w-[308px] max-w-[calc(100%-100px)] text-[16px] text-ink">
 			<?php if ( $lan_address ) : ?>
 				<p class="mb-3 leading-6"><?php echo nl2br( esc_html( $lan_address ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 			<?php endif; ?>
