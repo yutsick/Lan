@@ -26,7 +26,7 @@ $lan_decor = array(
 	array( 'decor-sprout-top.svg', 563, 291, 88, 97 ),
 	array( 'decor-sprout.svg', 153, 509, 180, 82 ),
 	array( 'decor-chick.svg', 365, 902, 78, 125 ),
-	array( 'decor-scoop.svg', 1056, 911, 155, 129 ),
+	array( 'decor-scoop.svg', 1030, 950, 155, 129 ),
 	array( 'decor-leaf.svg', 1174, 493, 90, 142 ),
 );
 ?>

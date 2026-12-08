@@ -37,25 +37,26 @@ $lan_logo    = '<img src="' . esc_url( get_theme_file_uri( 'assets/img/logo.png'
 				<img src="<?php echo lan_asset( 'img/mobile/close.svg' ); ?>" alt="" class="block size-5">
 			</button>
 		</div>
-		<nav class="absolute top-[160px] left-20 flex flex-col items-start gap-10 font-ui text-[20px] leading-[26px] font-bold whitespace-nowrap text-green" aria-label="<?php esc_attr_e( 'Мобільне меню', 'lan' ); ?>">
-			<?php foreach ( lan_nav_items( 'header' ) as $lan_item ) : ?>
-				<a class="-my-[9px] py-[9px]" href="<?php echo esc_url( $lan_item['url'] ); ?>"<?php echo $lan_item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $lan_item['label'] ); ?></a>
-			<?php endforeach; ?>
-		</nav>
-		<?php if ( $lan_phone ) : ?>
-			<a href="<?php echo esc_url( 'tel:' . $lan_phone ); ?>" class="lan-btn lan-btn--solid absolute top-[464px] left-20 flex items-center justify-center gap-2 rounded-[30px] bg-green px-6 py-4 text-center font-ui text-[16px] leading-[18px] font-bold whitespace-nowrap text-white uppercase">Зателефонувати</a>
-		<?php endif; ?>
-		<div class="absolute top-[554px] left-20 w-[308px] max-w-[calc(100%-100px)] text-[16px] text-ink">
-			<?php if ( $lan_address ) : ?>
-				<p class="mb-3 leading-6"><?php echo nl2br( esc_html( $lan_address ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+		<div class="flex flex-col items-start pt-20 pb-20 pl-20 pr-5">
+			<nav class="flex flex-col items-start gap-10 font-ui text-[20px] leading-[26px] font-bold whitespace-nowrap text-green" aria-label="<?php esc_attr_e( 'Мобільне меню', 'lan' ); ?>">
+				<?php foreach ( lan_nav_items( 'header' ) as $lan_item ) : ?>
+					<a class="-my-[9px] py-[9px]" href="<?php echo esc_url( $lan_item['url'] ); ?>"<?php echo $lan_item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $lan_item['label'] ); ?></a>
+				<?php endforeach; ?>
+			</nav>
+			<?php if ( $lan_phone ) : ?>
+				<a href="<?php echo esc_url( 'tel:' . $lan_phone ); ?>" class="lan-btn lan-btn--solid mt-20 flex items-center justify-center gap-2 rounded-[30px] bg-green px-6 py-4 text-center font-ui text-[16px] leading-[18px] font-bold whitespace-nowrap text-white uppercase">Зателефонувати</a>
 			<?php endif; ?>
-			<?php if ( $lan_email ) : ?>
-				<p class="mb-3 leading-6"><a href="mailto:<?php echo esc_attr( $lan_email ); ?>"><?php echo esc_html( $lan_email ); ?></a></p>
-			<?php endif; ?>
-			<?php if ( $lan_phone_d ) : ?>
-				<p class="leading-6"><a href="<?php echo esc_url( 'tel:' . $lan_phone ); ?>"><?php echo esc_html( $lan_phone_d ); ?></a></p>
-			<?php endif; ?>
+			<div class="mt-10 w-[308px] max-w-full text-[16px] text-ink">
+				<?php if ( $lan_address ) : ?>
+					<p class="mb-3 leading-6"><?php echo nl2br( esc_html( $lan_address ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+				<?php endif; ?>
+				<?php if ( $lan_email ) : ?>
+					<p class="mb-3 leading-6"><a href="mailto:<?php echo esc_attr( $lan_email ); ?>"><?php echo esc_html( $lan_email ); ?></a></p>
+				<?php endif; ?>
+				<?php if ( $lan_phone_d ) : ?>
+					<p class="leading-6"><a href="<?php echo esc_url( 'tel:' . $lan_phone ); ?>"><?php echo esc_html( $lan_phone_d ); ?></a></p>
+				<?php endif; ?>
+			</div>
 		</div>
-		<div class="h-[778px]" aria-hidden="true"></div>
 	</div>
 </div>

@@ -240,7 +240,7 @@ const initTimeline = () => {
 		const fill = track.querySelector('[data-tl-fill]');
 
 		if (reduced()) {
-			fill.style.transform = 'scaleY(1)';
+			fill.style.scale = '1 1';
 			dots.forEach((d) => d.classList.add('is-filled'));
 			return;
 		}
@@ -249,7 +249,7 @@ const initTimeline = () => {
 			const tr = track.getBoundingClientRect();
 			if (!tr.height) return;
 			const p = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - tr.top) / tr.height));
-			fill.style.transform = `scaleY(${p})`;
+			fill.style.scale = `1 ${p}`; // Tailwind v4 scale-y-* uses the `scale` property, not `transform`
 			const reached = tr.top + tr.height * p;
 			dots.forEach((d) => {
 				const r = d.getBoundingClientRect();
