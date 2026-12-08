@@ -1,9 +1,13 @@
 /*
- * Article body (news posts). Figma specifies only paragraphs (Manrope 18/30, no paragraph gap).
+ * Article body (news posts). Figma specifies only paragraphs (Manrope 18/30); the 16 px paragraph gap is added on request, not in Figma.
  * Headings / lists / quotes / images inside the body reuse the design-system styles (h2–h4 variables, r24 media).
  */
 .lan-article-body p {
-	margin: 0;
+	margin: 0 0 16px;
+}
+
+.lan-article-body p:last-child {
+	margin-bottom: 0;
 }
 
 .lan-article-body h2 {

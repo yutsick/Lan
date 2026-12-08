@@ -30,7 +30,7 @@ function lan_news_card( $post_id, $class = '' ) {
 			);
 			?>
 		</div>
-		<div class="flex w-full flex-col items-center justify-center gap-2 px-6 pt-2 pb-6 text-ink">
+		<div class="flex w-full grow flex-col items-center justify-start gap-2 px-6 pt-2 pb-6 text-ink">
 			<p class="w-full text-[18px] leading-[30px]"><?php echo esc_html( get_the_date( 'd.m.y', $post_id ) ); ?></p>
 			<p class="line-clamp-2 w-full font-ui text-[18px] leading-6 font-bold lg:text-[20px] lg:leading-[26px]"><?php echo esc_html( get_the_title( $post_id ) ); ?></p>
 		</div>

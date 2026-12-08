@@ -39,7 +39,7 @@ $lan_arrow = static function ( $flip ) {
 	<h1 data-anim="fade-up" class="text-center font-heading text-[32px] leading-[48px] font-bold text-green lg:text-[40px] lg:leading-[54px] lg:whitespace-nowrap"><?php echo esc_html( $lan_title ); ?></h1>
 	<div data-anim-stagger class="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
 		<?php foreach ( $lan_query->posts as $lan_post ) : ?>
-			<div data-anim="fade-up"><?php lan_news_card( $lan_post->ID, 'w-full' ); ?></div>
+			<div data-anim="fade-up" class="h-full"><?php lan_news_card( $lan_post->ID, 'h-full w-full' ); ?></div>
 		<?php endforeach; ?>
 	</div>
 	<?php if ( $lan_pages > 1 ) : ?>
