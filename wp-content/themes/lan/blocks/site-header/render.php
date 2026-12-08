@@ -44,7 +44,7 @@ $lan_logo    = '<img src="' . esc_url( get_theme_file_uri( 'assets/img/logo.png'
 				<?php endforeach; ?>
 			</nav>
 			<?php if ( $lan_phone ) : ?>
-				<a href="<?php echo esc_url( 'tel:' . $lan_phone ); ?>" class="lan-btn lan-btn--solid mt-20 flex items-center justify-center gap-2 rounded-[30px] bg-green px-6 py-4 text-center font-ui text-[16px] leading-[18px] font-bold whitespace-nowrap text-white uppercase">Зателефонувати</a>
+				<a href="<?php echo esc_url( 'tel:' . $lan_phone ); ?>" class="lan-btn lan-btn--solid mt-20 flex w-[290px] max-w-full items-center justify-center gap-2 rounded-[30px] bg-green px-6 py-4 text-center font-ui text-[16px] leading-[18px] font-bold whitespace-nowrap text-white uppercase">Зателефонувати</a>
 			<?php endif; ?>
 			<div class="mt-10 w-[308px] max-w-full text-[16px] text-ink">
 				<?php if ( $lan_address ) : ?>
