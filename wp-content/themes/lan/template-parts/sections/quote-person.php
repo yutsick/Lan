@@ -32,7 +32,7 @@ $lan_title_c = $lan_dark ? 'text-yellow' : 'text-green';
 $lan_body_c  = $lan_dark ? 'text-white' : 'text-ink';
 ?>
 <section class="lan-quote mt-20 overflow-x-clip <?php echo $lan_dark ? 'bg-green lg:mt-[120px]' : 'relative z-0 lg:mt-0'; ?> lg:overflow-visible">
-	<div class="relative mx-auto max-w-[1440px] px-5 pt-[624px] pb-10 lg:p-0 <?php echo $lan_dark ? 'lg:h-[752px] lg:overflow-hidden' : 'lg:h-[732px]'; ?>">
+	<div class="relative mx-auto max-w-[1440px] px-5 pt-[704px] pb-10 lg:p-0 <?php echo $lan_dark ? 'lg:h-[752px] lg:overflow-hidden' : 'lg:h-[732px]'; ?>">
 		<?php // Mobile photo (Figma 99:7311): centred 724×773 art, top −29. ?>
 		<div class="pointer-events-none absolute top-[-29px] left-1/2 h-[773px] w-[724px] -translate-x-1/2 lg:hidden" aria-hidden="true">
 			<div class="absolute top-[4.12px] left-[calc(50%+6.04px)] h-[672.121px] w-[671.195px] -translate-x-1/2 rounded-[20px] bg-beige" style="<?php echo $lan_mask_m; // phpcs:ignore WordPress.Security.EscapeOutput ?>;mask-position:-32.432px -4.125px"></div>

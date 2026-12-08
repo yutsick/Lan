@@ -51,7 +51,7 @@ $lan_ornaments = array(
 					<div class="relative min-h-px w-full flex-1 lg:h-full lg:min-w-px lg:flex-1">
 						<?php echo lan_img( $lan_card['card_image'], 'absolute inset-0 size-full max-w-none object-cover' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					</div>
-					<div class="flex w-[376px] max-w-full shrink-0 flex-col items-start gap-2 lg:min-w-px lg:flex-1 lg:gap-4">
+					<div class="flex w-[376px] max-w-full shrink-0 flex-col items-start gap-2 px-4 lg:min-w-px lg:px-0 lg:flex-1 lg:gap-4">
 						<p class="w-full font-ui text-[26px] leading-8 font-extrabold text-green lg:text-[32px] lg:leading-[40px]"><?php echo esc_html( $lan_card['card_title'] ); ?></p>
 						<p class="w-full text-[16px] leading-6 text-ink lg:text-[18px] lg:leading-[28px]"><?php echo esc_html( $lan_card['card_text'] ); ?></p>
 					</div>

@@ -17,7 +17,7 @@ $lan_items = lan_get_sub_field( 'items' ) ?: array();
 		<div data-anim-stagger class="flex flex-col gap-10 lg:w-[592px]">
 			<?php foreach ( $lan_items as $lan_item ) : ?>
 				<div data-anim="fade-up" class="relative flex flex-col items-start gap-4">
-					<img src="<?php echo lan_asset( 'img/about/chicken.svg' ); ?>" alt="" aria-hidden="true" class="pointer-events-none block h-[31.68px] w-[40.52px] max-w-none lg:absolute lg:top-0 lg:left-[-16.48px]">
+					<img src="<?php echo lan_asset( 'img/about/chicken.svg' ); ?>" alt="" aria-hidden="true" class="pointer-events-none block h-[31.68px] w-[40.52px] max-w-none lg:absolute lg:top-0 lg:left-[-50px]">
 					<p class="w-full font-ui text-[18px] leading-6 font-bold text-green lg:text-[20px] lg:leading-[26px]"><?php echo esc_html( $lan_item['item_title'] ); ?></p>
 					<div class="w-full text-[16px] text-ink lg:text-[18px]">
 						<?php foreach ( lan_paragraphs( $lan_item['item_text'] ) as $lan_p ) : ?>

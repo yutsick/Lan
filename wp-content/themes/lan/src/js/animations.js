@@ -228,12 +228,46 @@ const initCycleReveal = () => {
 	});
 };
 
+/**
+ * Timeline (About): the yellow line grows with the scroll and the dots fill (opacity 0.3 → 1) as the line
+ * reaches them. Works for both the desktop centre line and the mobile left line.
+ */
+const initTimeline = () => {
+	document.querySelectorAll('[data-lan-timeline]').forEach((root) => {
+		const track = [...root.querySelectorAll('[data-tl-track]')].find((t) => t.offsetParent !== null);
+		const dots = [...root.querySelectorAll('[data-tl-dot]')];
+		if (!track) return;
+		const fill = track.querySelector('[data-tl-fill]');
+
+		if (reduced()) {
+			fill.style.transform = 'scaleY(1)';
+			dots.forEach((d) => d.classList.add('is-filled'));
+			return;
+		}
+
+		const update = () => {
+			const tr = track.getBoundingClientRect();
+			if (!tr.height) return;
+			const p = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - tr.top) / tr.height));
+			fill.style.transform = `scaleY(${p})`;
+			const reached = tr.top + tr.height * p;
+			dots.forEach((d) => {
+				const r = d.getBoundingClientRect();
+				d.classList.toggle('is-filled', r.top + r.height / 2 <= reached + 1);
+			});
+		};
+		ScrollTrigger.create({ trigger: root, start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: update });
+		update();
+	});
+};
+
 export const initAnimations = (lenis) => {
 	if (lenis) {
 		lenis.on('scroll', ScrollTrigger.update);
 	}
 	initMarquee();
 	initCycleReveal();
+	initTimeline();
 	initReveals();
 	initParallax();
 	initTechPanels();

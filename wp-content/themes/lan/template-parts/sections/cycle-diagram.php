@@ -26,7 +26,7 @@ $lan_decor = array(
 	array( 'decor-sprout-top.svg', 563, 291, 88, 97 ),
 	array( 'decor-sprout.svg', 153, 509, 180, 82 ),
 	array( 'decor-chick.svg', 365, 902, 78, 125 ),
-	array( 'decor-scoop.svg', 1137, 911, 155, 129 ),
+	array( 'decor-scoop.svg', 1056, 911, 155, 129 ),
 	array( 'decor-leaf.svg', 1174, 493, 90, 142 ),
 );
 ?>
@@ -53,8 +53,8 @@ $lan_decor = array(
 		<?php endforeach; ?>
 
 		<?php // Mobile arrow controls (Figma 99:6504 right / 99:6505 left), 128×27 beside the circle. ?>
-		<button type="button" class="absolute top-[90.5px] left-[-10px] h-11 w-[128px] lg:hidden" data-lan-cycle-prev aria-label="<?php esc_attr_e( 'Попередній крок', 'lan' ); ?>">
-			<img src="<?php echo lan_asset( 'img/mobile/cycle-arrow.svg' ); ?>" alt="" class="absolute top-1/2 left-[0.26%] block w-[102.54%] max-w-none -translate-y-1/2 -scale-x-100">
+		<button type="button" class="absolute top-[90.5px] left-[-10px] h-11 w-[128px] lg:hidden" data-lan-cycle-next aria-label="<?php esc_attr_e( 'Наступний крок', 'lan' ); ?>">
+			<img src="<?php echo lan_asset( 'img/mobile/cycle-arrow.svg' ); ?>" alt="" class="absolute top-1/2 left-[0.26%] block w-[102.54%] max-w-none -translate-y-1/2">
 		</button>
 		<button type="button" class="absolute top-[90.5px] right-[-9px] h-11 w-[128px] lg:hidden" data-lan-cycle-next aria-label="<?php esc_attr_e( 'Наступний крок', 'lan' ); ?>">
 			<img src="<?php echo lan_asset( 'img/mobile/cycle-arrow.svg' ); ?>" alt="" class="absolute top-1/2 left-[0.26%] block w-[102.54%] max-w-none -translate-y-1/2">
