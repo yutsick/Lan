@@ -20,32 +20,26 @@ $lan_btn     = lan_get_sub_field( 'button_label' );
 $lan_btn_to  = lan_get_sub_field( 'button_url' );
 $lan_photo   = lan_get_sub_field( 'photo' );
 
-$lan_mask_base = 'mask-repeat:no-repeat;mask-mode:alpha;mask-size:724.04px 772.874px';
-$lan_mask_d    = 'mask-image:url(' . lan_asset( $lan_dark ? 'img/home/q-brush.svg' : 'img/home/q-brush-team.svg' ) . ');' . $lan_mask_base;
-// Desktop [container top, photo top, mask pos (container), mask pos (photo), text top]
-$lan_pos = $lan_dark
-	? array( 29.13, 129, '-32.439px -4.125px', '-19.933px -104px', 80 )
-	: array( 19.13, 119, '-32.438px -4.126px', '-19.931px -104px', 120 );
+$lan_mask      = 'mask-repeat:no-repeat;mask-mode:alpha;mask-size:100% 100%;mask-image:url({url})';
+$lan_mask_m    = str_replace( '{url}', lan_asset( 'img/mobile/q-brush-m.svg' ), $lan_mask );
+// Desktop offsets (Figma): art top inside the block, text top. Team (light) variant sits 10 px higher, text 40 px lower.
+$lan_art_top  = $lan_dark ? 'lg:mt-[25px]' : 'lg:mt-[15px]';
+$lan_text_top = $lan_dark ? 'lg:mt-[80px]' : 'lg:mt-[120px]';
 
 $lan_title_c = $lan_dark ? 'text-yellow' : 'text-green';
 $lan_body_c  = $lan_dark ? 'text-white' : 'text-ink';
 ?>
 <section class="lan-quote mt-20 overflow-x-clip <?php echo $lan_dark ? 'bg-green lg:mt-[120px]' : 'relative z-0 lg:mt-0'; ?> lg:overflow-visible">
-	<div class="relative mx-auto max-w-[1440px] px-4 pt-4 pb-10 lg:p-0 <?php echo $lan_dark ? 'lg:h-[752px] lg:overflow-hidden' : 'lg:h-[732px]'; ?>">
-		<?php // Mobile photo: plain rounded beige card, 16 px from the screen edges (adapted from Figma 99:7311 — no brush mask). ?>
-		<div class="overflow-hidden rounded-[20px] bg-beige lg:hidden">
-			<?php echo lan_img( $lan_photo, 'block aspect-[418/380] w-full max-w-none object-cover object-top mix-blend-darken' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-		</div>
-		<?php // Desktop photo. ?>
-		<div class="absolute left-[744.44px] hidden h-[672.121px] w-[671.195px] rounded-[20px] bg-beige lg:block" style="top:<?php echo esc_attr( $lan_pos[0] ); ?>px;<?php echo $lan_mask_d; // phpcs:ignore WordPress.Security.EscapeOutput ?>;mask-position:<?php echo esc_attr( $lan_pos[2] ); ?>" aria-hidden="true"></div>
-		<div class="absolute left-[731.93px] hidden h-[733.853px] w-[706.068px] items-center justify-center mix-blend-darken lg:flex" style="top:<?php echo esc_attr( $lan_pos[1] ); ?>px">
-			<div class="flex-none rotate-[4.72deg]">
-				<div data-anim="slide-right" class="relative h-[682.467px] w-[652.075px]" style="<?php echo $lan_mask_d; // phpcs:ignore WordPress.Security.EscapeOutput ?>;mask-position:<?php echo esc_attr( $lan_pos[3] ); ?>">
-					<?php echo lan_img( $lan_photo, 'absolute inset-0 size-full max-w-none object-cover' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-				</div>
-			</div>
-		</div>
-		<div class="relative mt-8 flex flex-col items-start gap-6 lg:absolute lg:top-[var(--top)] lg:mt-0 lg:left-[120px] lg:w-[592px]" style="--top:<?php echo (int) $lan_pos[4]; ?>px">
+	<div class="mx-auto flex max-w-[1440px] flex-col px-4 pt-4 pb-10 lg:grid lg:grid-cols-[592px_1fr] lg:items-start lg:py-0 lg:pr-0 lg:pl-[120px] <?php echo $lan_dark ? 'lg:h-[752px] lg:overflow-hidden' : 'lg:h-[732px]'; ?>">
+		<?php // Mobile photo = ONE box: beige fill + portrait, both clipped by the brush mask (art 636×693). Desktop: see tailwind/custom/components/quote.css. ?>
+		<figure class="aspect-[636/693] w-full bg-beige lg:hidden" style="<?php echo $lan_mask_m; // phpcs:ignore WordPress.Security.EscapeOutput ?>">
+			<?php echo lan_img( $lan_photo, 'block size-full max-w-none object-cover mix-blend-darken' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		</figure>
+		<figure data-anim="slide-right" class="lan-quote-art hidden lg:col-start-2 lg:row-start-1 lg:block lg:justify-self-start <?php echo esc_attr( $lan_art_top ); ?>" style="--brush:url(<?php echo esc_url( lan_asset( $lan_dark ? 'img/home/q-brush.svg' : 'img/home/q-brush-team.svg' ) ); ?>)">
+			<div class="lan-quote-art__bg"></div>
+			<div class="lan-quote-art__photo"><div><?php echo lan_img( $lan_photo ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div></div>
+		</figure>
+		<div class="mt-8 flex flex-col items-start gap-6 lg:col-start-1 lg:row-start-1 lg:w-[592px] <?php echo esc_attr( $lan_text_top ); ?>">
 			<h2 data-anim="fade-up" class="w-full font-heading text-[28px] leading-9 font-bold lg:text-[40px] lg:leading-[54px] <?php echo esc_attr( $lan_title_c ); ?>"><?php echo esc_html( $lan_title ); ?></h2>
 			<div data-anim="fade" class="w-full text-[16px] lg:text-[18px] <?php echo esc_attr( $lan_body_c ); ?>">
 				<?php foreach ( lan_paragraphs( $lan_text ) as $lan_p ) : ?>

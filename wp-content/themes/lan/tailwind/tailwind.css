@@ -8,6 +8,7 @@
 @import "./custom/components/article.css";
 @import "./custom/components/layout.css";
 @import "./custom/components/button.css";
+@import "./custom/components/quote.css";
 
 @layer base {
 	html {
