@@ -54,7 +54,7 @@ $lan_logo    = '<img src="' . esc_url( get_theme_file_uri( 'assets/img/logo.png'
 					<p class="mb-3 leading-6"><a href="mailto:<?php echo esc_attr( $lan_email ); ?>"><?php echo esc_html( $lan_email ); ?></a></p>
 				<?php endif; ?>
 				<?php if ( $lan_phone_d ) : ?>
-					<p class="leading-6"><a href="<?php echo esc_url( 'tel:' . $lan_phone ); ?>"><?php echo esc_html( $lan_phone_d ); ?></a></p>
+					<p class="leading-6"><a href="<?php echo esc_url( 'tel:' . $lan_phone ); ?>"><?php echo esc_html( lan_format_phone( $lan_phone_d ) ); ?></a></p>
 				<?php endif; ?>
 			</div>
 		</div>

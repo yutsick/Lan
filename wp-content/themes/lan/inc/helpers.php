@@ -97,3 +97,14 @@ function lan_rich( $text ) {
 	}
 	return $out;
 }
+
+/**
+ * Display format for a Ukrainian phone number: +38 096 95 67 415. Anything else is returned unchanged.
+ */
+function lan_format_phone( $phone ) {
+	$digits = preg_replace( '/\D/', '', (string) $phone );
+	if ( 12 === strlen( $digits ) && 0 === strpos( $digits, '380' ) ) {
+		return sprintf( '+%s %s %s %s %s', substr( $digits, 0, 2 ), substr( $digits, 2, 3 ), substr( $digits, 5, 2 ), substr( $digits, 7, 2 ), substr( $digits, 9, 3 ) );
+	}
+	return (string) $phone;
+}

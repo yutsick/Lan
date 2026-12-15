@@ -12,6 +12,15 @@ $lan_title   = lan_get_sub_field( 'title' );
 $lan_text    = lan_get_sub_field( 'text' );
 $lan_variant = lan_get_sub_field( 'variant' ) ?: 'home';
 
+// Contacts page: address, email and phone come from "Налаштування сайту" (single source), not from the section text.
+if ( 'contacts' === $lan_variant ) {
+	$lan_phone_opt = lan_option( 'cta_phone' );
+	$lan_contacts  = array_filter( array( lan_option( 'contact_address' ), lan_option( 'contact_email' ), $lan_phone_opt ? lan_format_phone( $lan_phone_opt ) : '' ) );
+	if ( $lan_contacts ) {
+		$lan_text = implode( "\n\n", $lan_contacts );
+	}
+}
+
 // Desktop (Figma): Main 62:399 (landscape y+391, section 581) / Products 64:1172 (y+526, section 716, overlaps next block by 40)
 // / Contacts 64:3715 (landscape 1320×315 at y+401, section 716, 89 px below the header, text gap 16, bottom margin 40).
 $lan_layouts = array(

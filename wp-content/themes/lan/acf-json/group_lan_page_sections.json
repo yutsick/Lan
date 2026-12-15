@@ -165,7 +165,7 @@
 						},
 						{
 							"key": "field_lan_cards_grid_subtitle",
-							"label": "Підзаголовок",
+							"label": "Підзаголовок (новий рядок = перенос рядка на мобілі; на десктопі текст в один рядок)",
 							"name": "subtitle",
 							"aria-label": "",
 							"type": "textarea",
@@ -332,7 +332,7 @@
 						},
 						{
 							"key": "field_lan_contact_form_text",
-							"label": "Текст (абзаци розділяйте порожнім рядком)",
+							"label": "Текст (абзаци розділяйте порожнім рядком) — для «Контактів» адреса, email і телефон беруться з налаштувань сайту",
 							"name": "text",
 							"aria-label": "",
 							"type": "textarea",
@@ -511,12 +511,14 @@
 					"sub_fields": [
 						{
 							"key": "field_lan_intro_split_title",
-							"label": "Заголовок",
+							"label": "Заголовок (Shift+Enter — перенос рядка)",
 							"name": "title",
 							"aria-label": "",
-							"type": "textarea",
-							"rows": 3,
-							"new_lines": ""
+							"type": "wysiwyg",
+							"tabs": "visual",
+							"toolbar": "basic",
+							"media_upload": 0,
+							"delay": 0
 						},
 						{
 							"key": "field_lan_intro_split_text",
@@ -791,5 +793,5 @@
 	"active": true,
 	"description": "",
 	"show_in_rest": 0,
-	"modified": 1796212538
+	"modified": 1797345661
 }

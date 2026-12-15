@@ -11,6 +11,7 @@ def f(ns, name, label, type_, **kw):
 
 def text(l, n, label, **kw): return f(l, n, label, 'text', **kw)
 def area(l, n, label, rows=3, **kw): return f(l, n, label, 'textarea', rows=rows, new_lines='', **kw)
+def title_editor(l, n, label, **kw): return f(l, n, label, 'wysiwyg', tabs='visual', toolbar='basic', media_upload=0, delay=0, **kw)
 def image(l, n, label, **kw): return f(l, n, label, 'image', return_format='id', preview_size='medium', library='all', **kw)
 def select(l, n, label, choices, **kw): return f(l, n, label, 'select', choices=choices, default_value=list(choices)[0], return_format='value', **kw)
 def repeater(l, n, label, subs, **kw):
@@ -33,7 +34,7 @@ cycle = layout(L, 'Цикл (діаграма по колу)', [
 L = 'cards_grid'
 cards = layout(L, 'Картки (сітка)', [
     text(L, 'title', 'Заголовок'),
-    area(L, 'subtitle', 'Підзаголовок', rows=2),
+    area(L, 'subtitle', 'Підзаголовок (новий рядок = перенос рядка на мобілі; на десктопі текст в один рядок)', rows=2),
     select(L, 'variant', 'Вигляд карток', {'horizontal': 'Горизонтальні (фото + текст)', 'vertical': 'Вертикальні (іконка зверху)'}),
     repeater(L, 'cards', 'Картки', [
         image(L, 'card_image', 'Фото (горизонтальні) / SVG-прикраса (вертикальні, не обов’язково)'),
@@ -58,7 +59,7 @@ L = 'contact_form'
 contact = layout(L, 'Контактна форма', [
     select(L, 'variant', 'Розкладка', {'home': 'Головна (низька)', 'tall': 'Висока (довгий текст зліва)', 'contacts': 'Сторінка «Контакти»'}),
     text(L, 'title', 'Заголовок'),
-    area(L, 'text', 'Текст (абзаци розділяйте порожнім рядком)', rows=5),
+    area(L, 'text', 'Текст (абзаци розділяйте порожнім рядком) — для «Контактів» адреса, email і телефон беруться з налаштувань сайту', rows=5),
 ])
 
 L = 'dark_band'
@@ -81,7 +82,7 @@ band = layout(L, 'Темна смуга', [
 
 L = 'intro_split'
 intro = layout(L, 'Вступ (заголовок + текст)', [
-    area(L, 'title', 'Заголовок', rows=3),
+    title_editor(L, 'title', 'Заголовок (Shift+Enter — перенос рядка)'),
     area(L, 'text', 'Текст (абзаци розділяйте порожнім рядком)', rows=10),
 ])
 

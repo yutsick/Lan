@@ -27,11 +27,11 @@ $lan_ornaments = array(
 	<div class="mx-auto flex flex-col items-center gap-6 text-center <?php echo $lan_vertical ? '' : 'lg:w-[988px]'; ?>">
 		<h2 data-anim="fade-up" class="font-heading text-[32px] leading-[48px] font-bold text-green lg:text-[40px] lg:leading-[54px] lg:whitespace-nowrap"><?php echo esc_html( $lan_title ); ?></h2>
 		<?php if ( $lan_subtitle ) : ?>
-			<p data-anim="fade" class="text-[16px] leading-6 text-ink <?php echo $lan_vertical ? 'lg:whitespace-nowrap' : 'lg:w-[614px]'; ?> lg:text-[18px] lg:leading-[28px]"><?php echo esc_html( $lan_subtitle ); ?></p>
+			<p data-anim="fade" class="text-[16px] leading-6 text-ink <?php echo $lan_vertical ? 'lg:whitespace-nowrap' : 'lg:w-[614px]'; ?> lg:text-[18px] lg:leading-[28px]"><?php echo preg_replace( '/\s*(?:\r?\n)+\s*/', ' <br class="lg:hidden">', esc_html( $lan_subtitle ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 		<?php endif; ?>
 	</div>
 	<?php if ( $lan_vertical ) : ?>
-		<div data-anim-stagger class="mt-10 grid grid-cols-1 gap-[22px] lg:grid-cols-3 lg:gap-4">
+		<div data-anim-stagger data-lan-eq-group class="mt-10 grid grid-cols-1 gap-[22px] lg:grid-cols-3 lg:gap-4">
 			<?php foreach ( $lan_cards as $lan_i => $lan_card ) : ?>
 				<div data-anim="fade-up" class="relative flex flex-col items-start justify-center gap-4 overflow-clip rounded-[24px] border border-yellow bg-beige px-[25px] pt-6 pb-6 text-center lg:h-[400px] lg:pt-[9px] lg:pb-[17px]">
 					<?php if ( ! empty( $lan_card['card_image'] ) && isset( $lan_ornaments[ $lan_i ] ) ) : ?>
@@ -39,8 +39,10 @@ $lan_ornaments = array(
 							<?php echo lan_img( $lan_card['card_image'], 'absolute inset-0 block size-full max-w-none' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 						</span>
 					<?php endif; ?>
-					<p class="relative w-full font-ui text-[26px] leading-8 font-bold text-green lg:text-[28px] lg:leading-[38px]"><?php echo esc_html( $lan_card['card_title'] ); ?></p>
-					<p class="relative w-full text-[16px] leading-6 text-ink lg:text-[18px] lg:leading-[30px]"><?php echo esc_html( $lan_card['card_text'] ); ?></p>
+					<div data-lan-eq="title" class="relative flex w-full items-center justify-center">
+						<p class="w-full font-ui text-[26px] leading-8 font-bold text-green lg:text-[28px] lg:leading-[38px]"><?php echo esc_html( $lan_card['card_title'] ); ?></p>
+					</div>
+					<p data-lan-eq="text" class="relative w-full text-[16px] leading-6 text-ink lg:text-[18px] lg:leading-[30px]"><?php echo esc_html( $lan_card['card_text'] ); ?></p>
 				</div>
 			<?php endforeach; ?>
 		</div>
