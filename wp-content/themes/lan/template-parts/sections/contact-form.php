@@ -72,8 +72,8 @@ $lan_tag   = $lan_layout['tag'];
 		<button type="submit" class="flex h-12 w-full items-center justify-center gap-2 lan-btn lan-btn--green rounded-[47.273px] border-2 border-green px-14 text-center font-ui text-[16px] leading-4 font-bold whitespace-nowrap text-green uppercase lg:h-auto lg:w-[398px] lg:py-[14px] lg:text-[20px] lg:leading-[20px]">Надіслати</button>
 		<p data-lan-form-status role="status" aria-live="polite" class="w-full text-center font-form text-[14px] leading-[19.6px] text-green empty:hidden"></p>
 	</form>
-	<?php // Mobile landscape (Figma 99:7752: 1320×190 at x 0, 20 px under the form, clipped by the viewport). ?>
+	<?php // Mobile landscape (Figma 99:7752 art 1320×190), shown at half size (660×95), clipped by the viewport, 20 px under the form. ?>
 	<div class="mt-5 -mx-5 overflow-hidden lg:hidden" aria-hidden="true">
-		<img src="<?php echo lan_asset( 'img/mobile/landscape-m.svg' ); ?>" alt="" class="block h-[190px] w-[1320px] max-w-none">
+		<img src="<?php echo lan_asset( 'img/mobile/landscape-m.svg' ); ?>" alt="" class="block h-[95px] w-[660px] max-w-none">
 	</div>
 </section>
