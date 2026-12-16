@@ -11,7 +11,7 @@ def f(ns, name, label, type_, **kw):
 
 def text(l, n, label, **kw): return f(l, n, label, 'text', **kw)
 def area(l, n, label, rows=3, **kw): return f(l, n, label, 'textarea', rows=rows, new_lines='', **kw)
-def title_editor(l, n, label, **kw): return f(l, n, label, 'wysiwyg', tabs='visual', toolbar='basic', media_upload=0, delay=0, **kw)
+def title_editor(l, n, label, **kw): return f(l, n, label, 'wysiwyg', tabs='all', toolbar='basic', media_upload=0, delay=0, **kw)
 def image(l, n, label, **kw): return f(l, n, label, 'image', return_format='id', preview_size='medium', library='all', **kw)
 def select(l, n, label, choices, **kw): return f(l, n, label, 'select', choices=choices, default_value=list(choices)[0], return_format='value', **kw)
 def repeater(l, n, label, subs, **kw):
@@ -82,7 +82,7 @@ band = layout(L, 'Темна смуга', [
 
 L = 'intro_split'
 intro = layout(L, 'Вступ (заголовок + текст)', [
-    title_editor(L, 'title', 'Заголовок (Shift+Enter — перенос рядка)'),
+    title_editor(L, 'title', 'Заголовок (Enter / Shift+Enter або вкладка «Текст» з <br> — перенос рядка)'),
     area(L, 'text', 'Текст (абзаци розділяйте порожнім рядком)', rows=10),
 ])
 

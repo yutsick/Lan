@@ -511,11 +511,11 @@
 					"sub_fields": [
 						{
 							"key": "field_lan_intro_split_title",
-							"label": "Заголовок (Shift+Enter — перенос рядка)",
+							"label": "Заголовок (Enter / Shift+Enter або вкладка «Текст» з <br> — перенос рядка)",
 							"name": "title",
 							"aria-label": "",
 							"type": "wysiwyg",
-							"tabs": "visual",
+							"tabs": "all",
 							"toolbar": "basic",
 							"media_upload": 0,
 							"delay": 0
@@ -793,5 +793,5 @@
 	"active": true,
 	"description": "",
 	"show_in_rest": 0,
-	"modified": 1797345661
+	"modified": 1797425723
 }

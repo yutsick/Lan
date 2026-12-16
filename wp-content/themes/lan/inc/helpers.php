@@ -108,3 +108,14 @@ function lan_format_phone( $phone ) {
 	}
 	return (string) $phone;
 }
+
+/**
+ * Heading HTML from an ACF editor: paragraphs and plain new lines become <br>; only <br>, <strong>, <em> survive.
+ */
+function lan_title_html( $html ) {
+	$html = preg_replace( '#</p>\s*<p[^>]*>#i', '<br>', (string) $html );
+	$html = preg_replace( '#</?p[^>]*>#i', '', $html );
+	$html = preg_replace( '#<br\s*/?>\s*(?:\r?\n)?#i', '<br>', trim( $html ) );
+	$html = preg_replace( '#\s*(?:\r?\n)+\s*#', '<br>', $html );
+	return wp_kses( $html, array( 'br' => array(), 'strong' => array(), 'b' => array(), 'em' => array(), 'i' => array() ) );
+}
